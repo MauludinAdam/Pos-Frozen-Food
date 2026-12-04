@@ -70,7 +70,6 @@ const getData = async () => {
         console.log(error)
     } finally {
         loading.value = false;
-        console.log('Loading selesai:', loading.value);
     }
 }
 
@@ -106,7 +105,16 @@ watch(search, () => {
 watch(perPage, () => {
     currentPage.value = 1;
     getData();
-})
+});
+
+const formatRupiah = (value) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(value || 0);
+}
 
 // delete data
 const deleteData = async (id) => {
@@ -188,10 +196,10 @@ onMounted(() => {
                         <th class="text-white" width="5%">No</th>
                         <th class="text-white">Kode</th>
                         <th class="text-white">Kategori</th>
-                        <th class="text-white">Satuan</th>
+                        <th class="text-white text-center">Satuan</th>
                         <th class="text-white">Nama</th>
-                        <th class="text-white">Harga</th>
-                        <th class="text-white">Stok</th>
+                        <th class="text-white text-end">Harga</th>
+                        <th class="text-white text-center">Stok</th>
                         <th class="text-white">Gambar</th>
                         <th class="text-white">Aksi</th>
                     </tr>
@@ -215,8 +223,8 @@ onMounted(() => {
                         <td>{{ item.category?.name }}</td>
                         <td class="text-center">{{ item.satuan?.name }}</td>
                         <td>{{ item.name }}</td>
-                        <td class="text-end">Rp.{{ item.price }}</td>
-                        <td class="text-end">{{ item.stock }}</td>
+                        <td class="text-end">{{ formatRupiah(item.price) }}</td>
+                        <td class="text-center">{{ item.stock }}</td>
                         <td>
                             <img :src="item.image || imageDefault" alt="" class="rounded-circle" width="60">
                         </td>

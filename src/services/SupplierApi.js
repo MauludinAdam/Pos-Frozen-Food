@@ -6,6 +6,10 @@ export const getSuppliers = (params = {}) => {
   })
 }
 
+export const getSupplierOptions = (data) => {
+  return api.get('/supplier', data)
+}
+
 export const getGenerateNumber = (data) => {
   return api.get('/supplier/generate-number', data)
 }

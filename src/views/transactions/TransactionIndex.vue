@@ -281,6 +281,21 @@ const prosessPayment = async () => {
     }
 }
 
+const handleBayar = (event) => {
+    const value = event.target.value.replace(/\D/g, '');
+
+    jmlPembayaran.value = Number(value);
+}
+
+const formatRupiah = (value) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(value || 0);
+}
+
 const formatDate = (date) => {
     return new Date(date).toLocaleString('id-ID', {
         dateStyle: 'short',
@@ -290,12 +305,6 @@ const formatDate = (date) => {
 
 const printReceipt = () => {
     window.print();
-}
-
-// function close modal 
-const closeReceipt = () => {
-    showReceipt.value = false;
-    receiptData.value = null;
 }
 
 
@@ -309,14 +318,14 @@ onMounted(() => {
 
 <template>
     <div class="container-fluid">
-        <div class="title">
+        <div class="title mb-3">
             <h4>Point Of Sales / KASIR (FROZEN FOOD)</h4>
         </div>
         <div class="row mt-2">
             <div class="col-md-8">
                 <div class="card cart-product shadow" style="height: 50rem;">
-                    <div class="card-header d-flex align-items-center justify-content-between">
-                        <h5 style="color: #2563eb;">Produk Tersedia</h5>
+                    <div class="card-header p-3 d-flex align-items-center justify-content-between">
+                        <h5 style="color: #016630;">Produk Tersedia</h5>
                         <div class="searching">
                             <input type="text" v-model="search" class="form-control"
                                 placeholder="Cari Barang Disini...">
@@ -344,14 +353,14 @@ onMounted(() => {
                                     <h5>{{ item.name }}</h5>
                                     <small class="fw-bold" style="font-size: 9px;">{{ item.code }} - {{
                                         item.category?.name }}</small>
-                                    <h5 class="mt-3" style="color: #2563eb;">Rp.{{
+                                    <h5 class="mt-3" style="color: #016630;">Rp.{{
                                         Number(item.price).toLocaleString('id-ID') }}/ <small class="text-secondary">{{
                                             item.satuan?.name
                                             }}</small></h5>
                                     <small>Stok: {{ item.stock }} {{ item.satuan?.name }}</small><br>
                                     <div class="submit mt-2">
                                         <button @click="addToCart(item)" class="btn btn-sm text-white w-100"
-                                            style="background: #2563eb;"><i class="fas fa-shopping-cart"></i>
+                                            style="background: #016630;"><i class="fas fa-shopping-cart"></i>
                                             Tambah</button>
                                     </div>
                                 </div>
@@ -383,8 +392,8 @@ onMounted(() => {
             <div class="col-md-4">
                 <div class="card shadow cart-card" style="height: 50rem;">
                     <div class="card-header d-flex justify-content-between">
-                        <h5 style="color: #2563eb;"><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h5>
-                        <h5 class="fw-bold" style="color: #2563eb;"> Frozen Food</h5>
+                        <h5 style="color: #016630;"><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h5>
+                        <h5 class="fw-bold" style="color: #016630;"> Frozen Food</h5>
                     </div>
                     <div class="content-cart p-4">
                         <div v-if="cart.length > 0" v-for="item in cart" :key="item.product_id" class="image">
@@ -420,10 +429,6 @@ onMounted(() => {
                             </div>
                             <hr>
                         </div>
-                        <div v-else-if="loading" class="text-center" style="margin-top: 5rem;">
-                            <i class="spinner-border text-primary mb-3"></i>
-                            <p class="text-muted">Sedang Memuat...</p>
-                        </div>
 
                         <div v-else class="text-center" style="margin-top: 5rem;">
                             <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
@@ -442,9 +447,9 @@ onMounted(() => {
                         </div>
                         <hr>
                         <div class="form-group">
-                            <label for="">Bayar</label>
-                            <input type="text" v-model.number="jmlPembayaran" class="form-control"
-                                placeholder="Masukkan jumlah pembayaran">
+                            <label class="mb-2">Bayar</label>
+                            <input type="text" :value="formatRupiah(jmlPembayaran)" @input="handleBayar"
+                                class="form-control" placeholder="Masukkan jumlah pembayaran">
                         </div>
                         <div class="form-group">
                             <label for="">Kembalian</label>
@@ -462,7 +467,7 @@ onMounted(() => {
                             </select>
                         </div>
                         <button class="btn w-100 text-white" @click="prosessPayment"
-                            :disabled="!isPaymentValid || prosessingPayment" style="background: #2563eb;">{{
+                            :disabled="!isPaymentValid || prosessingPayment" style="background: #016630;">{{
                                 prosessingPayment ? 'Memproses...' : 'Bayar' }}</button>
                     </div>
                 </div>
@@ -586,7 +591,7 @@ onMounted(() => {
 
 .footer h4 {
     font-family: sans-serif;
-    color: #2563eb;
+    color: #016630;
     font-weight: bold;
 }
 
@@ -609,7 +614,7 @@ onMounted(() => {
     border: none;
     border-radius: 6px;
     background: #e8efff;
-    color: #2563eb;
+    color: #016630;
     font-size: 16px;
     font-weight: bold;
     display: flex;
@@ -654,7 +659,7 @@ onMounted(() => {
 
 .btn-category {
     background: #e8efff;
-    color: #2563eb;
+    color: #016630;
     border: none;
     border-radius: 5px;
     padding: 5px 18px;
@@ -664,12 +669,12 @@ onMounted(() => {
 }
 
 .btn-category.active {
-    background: #2563eb;
+    background: #016630;
     color: white;
 }
 
 .btn-category:hover {
-    background: #2563eb;
+    background: #016630;
     color: white;
 }
 

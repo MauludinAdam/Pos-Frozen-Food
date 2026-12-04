@@ -231,7 +231,7 @@ const submitLogin = async () => {
                                     <a href="" class="text-decoration-underline">forgot password</a>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary w-100"
+                            <button type="submit" class="btn w-100 text-white" style="background: #016630;"
                                 :disabled="loading || rateLimitSeconds > 0"><i class="fas fa-sign-in"></i>
                                 {{ loading ? "Loading..." : rateLimitSeconds > 0 ? `tunggu ${rateLimitSeconds} detik...`
                                     :
@@ -246,7 +246,7 @@ const submitLogin = async () => {
 
 <style scoped>
 .body-login {
-    background-color: rgb(70, 70, 224);
+    background-color: #016630;
     min-height: 100vh;
 }
 

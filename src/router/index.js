@@ -15,6 +15,14 @@ import RiwayatTransactionIndex from '@/views/riwayatTransaction/RiwayatTransacti
 import DetailRiwayatTransaction from '@/views/riwayatTransaction/DetailRiwayatTransaction.vue'
 import LaporanTransactionIndex from '@/views/laporan/LaporanTransactionIndex.vue'
 import SupplierIndex from '@/views/supplier/SupplierIndex.vue'
+import PurchaseOrderIndex from '@/views/purchaseOrder/PurchaseOrderIndex.vue'
+import CreatePurchaseOrder from '@/views/purchaseOrder/CreatePurchaseOrder.vue'
+import EditPurchaseOrder from '@/views/purchaseOrder/EditPurchaseOrder.vue'
+import PenerimaanBarangIndex from '@/views/goodReceipt/PenerimaanBarangIndex.vue'
+import CreatePenerimaanBarang from '@/views/goodReceipt/CreatePenerimaanBarang.vue'
+import DetailPenerimaanBarang from '@/views/goodReceipt/DetailPenerimaanBarang.vue'
+import SupplierReturnIndex from '@/views/supplierReturn/SupplierReturnIndex.vue'
+import CreateSupplierReturn from '@/views/supplierReturn/CreateSupplierReturn.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -170,6 +178,87 @@ const router = createRouter({
           },
         },
         // Roles Suppliers Ends
+
+        // Role Purchase Order Starts
+        {
+          path: '/purchase-order',
+          name: 'purchase-order',
+          component: PurchaseOrderIndex,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        {
+          path: '/create-purchase-order',
+          name: 'create-purchase-order',
+          component: CreatePurchaseOrder,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        {
+          path: '/edit-purchase-order/:id',
+          name: 'edit-purchase-order',
+          component: EditPurchaseOrder,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        // Role Purchase Order Ends
+
+        // Roles Penerimaan Barang Starts
+        {
+          path: '/penerimaan-barang',
+          name: 'penerimaan-barang',
+          component: PenerimaanBarangIndex,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        {
+          path: '/create-penerimaan-barang',
+          name: 'create-penerimaan-barang',
+          component: CreatePenerimaanBarang,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        {
+          path: '/detail-penerimaan-barang/:id',
+          name: 'detail-penerimaan-barang',
+          component: DetailPenerimaanBarang,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        // Roles Penerimaan Barang Ends
+
+        // Roles pengembalian Barang Starts
+        {
+          path: '/supplier-return',
+          name: 'supplier-return',
+          component: SupplierReturnIndex,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        {
+          path: '/create-supplier-return',
+          name: 'create-supplier-return',
+          component: CreateSupplierReturn,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        // Roles pengembalian Barang Ends
       ],
     },
   ],
