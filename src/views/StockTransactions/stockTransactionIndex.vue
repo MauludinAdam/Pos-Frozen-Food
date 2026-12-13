@@ -217,7 +217,7 @@ onMounted(() => {
                                 <li class="page-item" v-for="page in lastPage" :key="page"
                                     :class="{ active: currentPage === page }">
                                     <button class="page-link" @click="changePage(page)">{{ page
-                                    }}</button>
+                                        }}</button>
                                 </li>
 
                                 <li class="page-item" :class="{ disabled: currentPage === lastPage }">

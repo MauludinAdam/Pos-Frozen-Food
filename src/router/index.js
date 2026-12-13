@@ -23,6 +23,9 @@ import CreatePenerimaanBarang from '@/views/goodReceipt/CreatePenerimaanBarang.v
 import DetailPenerimaanBarang from '@/views/goodReceipt/DetailPenerimaanBarang.vue'
 import SupplierReturnIndex from '@/views/supplierReturn/SupplierReturnIndex.vue'
 import CreateSupplierReturn from '@/views/supplierReturn/CreateSupplierReturn.vue'
+import DetailSupplierReturn from '@/views/supplierReturn/DetailSupplierReturn.vue'
+import EditSupplierReturn from '@/views/supplierReturn/EditSupplierReturn.vue'
+import LaporanPurchaseOrderIndex from '@/views/laporanPurchaseOrder/laporanPurchaseOrderIndex.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -258,7 +261,34 @@ const router = createRouter({
             roles: ['Super Admin', 'Admin'],
           },
         },
+        {
+          path: '/detail-supplier-return/:id',
+          name: 'detail-supplier-return',
+          component: DetailSupplierReturn,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
+        {
+          path: '/edit-supplier-return/:id',
+          name: 'edit-supplier-return',
+          component: EditSupplierReturn,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
         // Roles pengembalian Barang Ends
+        {
+          path: '/laporan-purchase-order',
+          name: 'laporan-purchase-order',
+          component: LaporanPurchaseOrderIndex,
+          meta: {
+            requiresAuth: true,
+            roles: ['Super Admin', 'Admin'],
+          },
+        },
       ],
     },
   ],

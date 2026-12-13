@@ -444,7 +444,7 @@ onMounted(() => {
                                             <option value="0">No Aktif</option>
                                         </select>
                                         <small class="text-danger" v-if="errors.is_active">{{ errors.is_active[0]
-                                        }}</small>
+                                            }}</small>
                                     </div>
                                 </div>
                                 <div class="col-md-12">

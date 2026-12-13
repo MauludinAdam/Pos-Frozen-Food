@@ -1,7 +1,8 @@
 <script setup>
 import { getProducts } from '@/services/ProductApi';
 import { getSupplierOptions } from '@/services/SupplierApi';
-import { getNumberSupplierReturn, getSupplierReturns } from '@/services/SupplierReturnApi';
+import { deleteSupplierReturn, getNumberSupplierReturn, getSupplierReturns } from '@/services/SupplierReturnApi';
+import Swal from 'sweetalert2';
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 
@@ -110,11 +111,61 @@ watch(perPage, () => {
     getData();
 });
 
+const formatRupiah = (value) => {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(value || 0);
+}
+
+
+const deleteData = async (id) => {
+    const result = await Swal.fire({
+        title: "Apakah Anda Yakin ?",
+        text: "Data yang sudah dihapus tidak dapat dikembalikan!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#d33",
+        cancelButtonColor: "#6c757d",
+        confirmButtonText: "Ya, Batal",
+        cancelButtonText: "Batal",
+    });
+
+    if (!result.isConfirmed)
+        return;
+
+    try {
+        await deleteSupplierReturn(id);
+
+        Swal.fire({
+            toast: true,
+            position: "top-end",
+            icon: "success",
+            title: "Data berhasil dihapus",
+            showConfirmButton: false,
+            timer: 3000
+        });
+
+        getData();
+    } catch (error) {
+        Swal.fire({
+            icon: "error",
+            title: "Ooooopss...",
+            text: "Gagal menghapus data.",
+        });
+
+        console.log(error);
+    }
+}
+
 onMounted(() => {
     getData();
     fetchSupplier();
     fetchProduct();
-})
+});
+
 </script>
 
 <template>
@@ -130,6 +181,21 @@ onMounted(() => {
                 </div>
             </div>
             <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <div class="perpage d-flex align-items-center gap-2">
+                        <label for="">Show:</label>
+                        <select class="form-select" v-model="perPage">
+                            <option :value="10">10</option>
+                            <option :value="25">25</option>
+                            <option :value="50">50</option>
+                            <option :value="100">100</option>
+                        </select>
+                    </div>
+                    <div class="searching d-flex align-items-center gap-2">
+                        <label for="">Cari:</label>
+                        <input type="text" v-model="search" class="form-control" placeholder="Cari Disini....">
+                    </div>
+                </div>
                 <div class="table-scroll">
                     <table class="table table-bordered table-striped">
                         <thead>
@@ -138,28 +204,80 @@ onMounted(() => {
                                 <th>Kode return</th>
                                 <th>Tanggal</th>
                                 <th>Supplier</th>
-                                <th>Qty</th>
-                                <th>Total</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
+                                <th class="text-center">Qty</th>
+                                <th class="text-end">Total</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(item, index) in supplierReturns" :key="item.id">
-                                <td>{{ (currentPage - 1) * perPage + index + 1 }}</td>
+                            <tr v-if="loading">
+                                <td colspan="8" class="text-center py-5">
+                                    <p class="spinner-border text-primary"></p>
+                                    <p class="text-muted">Sedang Memuat....</p>
+                                </td>
+                            </tr>
+                            <tr v-else-if="supplierReturns.length > 0" v-for="(item, index) in supplierReturns"
+                                :key="item.id">
+                                <td class="text-center">{{ (currentPage - 1) * perPage + index + 1 }}</td>
                                 <td>{{ item.code }}</td>
                                 <td>{{ item.return_date }}</td>
                                 <td>{{ item.supplier?.name }}</td>
-                                <td>{{ item.quantity }}</td>
-                                <td>{{ item.total }}</td>
-                                <td>{{ item.status }}</td>
-                                <td>
-                                    <button class="btn btn-warning btn-sm"><i class="fas fa-pen-square"></i></button>
-                                    <button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i></button>
+                                <td class="text-center">{{ item.total_quantity }}</td>
+                                <td class="text-end">{{ formatRupiah(item.total) }}</td>
+                                <td class="text-center">
+                                    <span class="badge" :class="{
+                                        'bg-warning': item.status === 'draft',
+                                        'bg-success': item.status === 'completed',
+                                        'bg-danger': item.status === 'cancelled'
+                                    }">
+                                        {{ item.status === 'draft' ? 'Draft' :
+                                            item.status === 'completed' ? 'Selesai' :
+                                                item.status === 'cancelled' ? 'Batal' : '-'
+                                        }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <RouterLink :to="{ name: 'detail-supplier-return', params: { id: item.id } }"
+                                        class="btn btn-info btn-sm"><i class="fas fa-eye"></i></RouterLink>
+                                    <RouterLink :to="{ name: 'edit-supplier-return', params: { id: item.id } }"
+                                        class="btn btn-warning btn-sm mx-1"><i class="fas fa-pen-square"></i>
+                                    </RouterLink>
+                                    <button @click="deleteData(item.id)" class="btn btn-danger btn-sm"><i
+                                            class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr v-else>
+                                <td colspan="8" class="text-center py-5">
+                                    <p><i class="fas fa-folder-closed fa-3x"></i></p>
+                                    <p class="text-muted">{{ isSearching ? 'Data tidak ditemukan' : 'Data masih kosong!'
+                                    }}</p>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <div class="page">
+                        <span>Halaman {{ currentPage }} dari {{ lastPage }}</span>
+                    </div>
+                    <div class="pagination">
+                        <nav aria-label="...">
+                            <ul class="pagination">
+                                <li class="page-item" :class="{ disabled: currentPage === 1 }">
+                                    <button class="page-link" @click="changePage(currentPage + 1)">Previous</button>
+                                </li>
+
+                                <li class="page-item" v-for="page in lastPage" :key="page"
+                                    :class="{ active: currentPage === page }">
+                                    <button class="page-link" @click="changePage(page)">{{ page }}</button>
+                                </li>
+
+                                <li class="page-item" :class="{ disabled: currentPage === lastPage }">
+                                    <button class="page-link" @click="changePage(currentPage + 1)">Next</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
                 </div>
             </div>
         </div>

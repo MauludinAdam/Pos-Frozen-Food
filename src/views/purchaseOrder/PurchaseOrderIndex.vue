@@ -108,7 +108,7 @@ const formatRupiah = (value) => {
 const deleteData = async (id) => {
     const result = await Swal.fire({
         title: "Apakah Anda Yakin ?",
-        text: "Data yang sudah di hapus tidak dapat dikembalikan.!",
+        text: "Data yang sudah dihapus tidak dapat dikembalikan.!",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#d33",
@@ -228,7 +228,7 @@ onMounted(() => {
                                     <p class="text-muted fs-1"><i class="fas fa-folder-closed"></i></p>
                                     <p class="text-muted fs-4">{{ isSearching ? 'Data tidak ditemukan' :
                                         'Data masih kosong.!'
-                                        }}</p>
+                                    }}</p>
                                 </td>
                             </tr>
                         </tbody>
@@ -247,7 +247,7 @@ onMounted(() => {
                                 <li class="page-item" v-for="page in lastPage" :key="page"
                                     :class="{ active: currantePage === page }">
                                     <button class="page-link" @click="changePage(page)">{{ page
-                                        }}</button>
+                                    }}</button>
                                 </li>
                                 <li class="page-item" :class="{ disabled: currantePage === lastPage }">
                                     <button class="page-link" @click="changePage(currantePage + 1)">Next</button>

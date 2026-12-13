@@ -100,9 +100,9 @@ const route = useRoute();
                         </RouterLink>
                     </li>
                     <li class="pc-item">
-                        <RouterLink :to="{ name: 'product' }" class="pc-link">
+                        <RouterLink :to="{ name: 'laporan-purchase-order' }" class="pc-link">
                             <span class="pc-micon text-white"><i class="fas fa-circle-right"></i></span>
-                            <span class="pc-mtext text-white">Laporan Pembelian Barang</span>
+                            <span class="pc-mtext text-white">Laporan PO</span>
                         </RouterLink>
                     </li>
                     <li class="pc-item pc-caption">
